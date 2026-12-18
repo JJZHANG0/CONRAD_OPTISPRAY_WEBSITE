@@ -201,7 +201,7 @@ def make_measurements():
     image = Image.new("RGB", (1500, 690), BG)
     d = ImageDraw.Draw(image)
     d.rounded_rectangle((14, 14, 1486, 676), 26, fill=PANEL, outline=GRID, width=2)
-    d.text((52, 42), "WATER-SENSITIVE PAPER / RECORDED LANDING REACH", font=MONO(28), fill=CYAN)
+    d.text((52, 42), "WATER-SENSITIVE PAPER / 5 MEASURED BENCH CONDITIONS (KZ80-06)", font=MONO(26), fill=CYAN)
     left = (70, 130, 720, 610)
     right = (780, 130, 1430, 610)
     for box in (left, right):
@@ -209,7 +209,7 @@ def make_measurements():
 
     def plot(box, title, max_y, y_label):
         x0, y0, x1, y1 = box
-        d.text((x0+25, y0+20), title, font=MONO(22), fill=INK)
+        d.text((x0+25, y0+20), title, font=MONO(21), fill=INK)
         pl, pt, pr, pb = x0+90, y0+95, x1-35, y1-75
         for tick in range(4):
             y = pb - (pb-pt) * tick / 3
@@ -219,35 +219,37 @@ def make_measurements():
         d.line((pl, pt, pl, pb), fill=MUTED, width=2)
         d.line((pl, pb, pr, pb), fill=MUTED, width=2)
         d.text((x0+22, pt-35), y_label, font=MONO(16), fill=MUTED)
-        d.text((x0+225, pb+20), "RELEASE HEIGHT · m", font=MONO(17), fill=MUTED)
+        d.text((x0+225, pb+24), "RELEASE HEIGHT · m", font=MONO(17), fill=MUTED)
         return pl, pt, pr, pb
 
-    pl, pt, pr, pb = plot(left, "STILL AIR · RADIAL REACH", 1.5, "RADIUS · m")
-    still = [(1.5, .60), (1.8, 1.00), (2.0, 1.25), (2.2, 1.35)]
+    pl, pt, pr, pb = plot(left, "STILL AIR · RADIAL REACH (2 MEASURED)", 1.5, "RADIUS · m")
+    still = [(1.5, .60), (1.8, 1.00)]
     pts = []
     for h, r in still:
         x = pl + (h-1.4)/(2.3-1.4)*(pr-pl)
         y = pb - r/1.5*(pb-pt)
         pts.append((x,y))
         d.ellipse((x-9,y-9,x+9,y+9), fill=CYAN, outline=INK, width=2)
-        d.text((x-35,y-37), f"{r:.2f}", font=MONO(18), fill=CYAN)
+        d.text((x-35,y-37), f"{r:.2f} m", font=MONO(18), fill=CYAN)
     d.line(pts, fill=CYAN, width=4)
     for h in (1.5, 1.8, 2.0, 2.2):
         x=pl+(h-1.4)/(2.3-1.4)*(pr-pl)
         d.text((x-22,pb+5), f"{h:.1f}", font=MONO(16), fill=MUTED)
+    d.text((pl+18, pt+12), "2.0 m & 2.2 m planned for n>=3 matrix", font=MONO(14), fill=MUTED)
 
-    pl, pt, pr, pb = plot(right, "CROSSWIND · FLIGHT DISTANCE", 7.0, "DISTANCE · m")
-    wind = [(1.5,2.25,3.7),(1.8,4.20,2.8),(2.0,6.20,3.6),(2.2,6.00,2.8)]
-    for h, distance, speed in wind:
+    pl, pt, pr, pb = plot(right, "CROSSWIND · LONG AXIS (3 MEASURED)", 7.0, "DISTANCE · m")
+    wind = [(1.5,2.25,3.7),(1.8,4.20,2.8),(2.2,6.00,2.8)]
+    offsets = [(16,-28), (-175,-28), (-200,12)]
+    for (h, distance, speed), (dx, dy) in zip(wind, offsets):
         x=pl+(h-1.4)/(2.3-1.4)*(pr-pl)
         y=pb-distance/7.0*(pb-pt)
         d.ellipse((x-10,y-10,x+10,y+10), fill=GOLD, outline=INK, width=2)
         label=f"{distance:.2f} m · {speed:.1f} m/s"
-        dx,dy=(15,-27) if h in (1.5,2.0) else (-165,9)
         d.text((x+dx,y+dy),label,font=MONO(16),fill=GOLD)
     for h in (1.5,1.8,2.0,2.2):
         x=pl+(h-1.4)/(2.3-1.4)*(pr-pl)
         d.text((x-22,pb+5),f"{h:.1f}",font=MONO(16),fill=MUTED)
+    d.text((pl+18, pt+12), "2.0 m crosswind planned for n>=3 matrix", font=MONO(14), fill=MUTED)
     save(image, "measured-landing-distance.png")
 
 
@@ -255,14 +257,14 @@ def make_measurements_mobile():
     image = Image.new("RGB", (900, 1280), BG)
     d = ImageDraw.Draw(image)
     d.rounded_rectangle((14, 14, 886, 1266), 26, fill=PANEL, outline=GRID, width=2)
-    d.text((46, 38), "WATER-SENSITIVE PAPER", font=MONO(27), fill=CYAN)
-    d.text((46, 78), "RECORDED LANDING REACH", font=MONO(24), fill=CYAN)
+    d.text((46, 38), "WATER-SENSITIVE PAPER (KZ80-06)", font=MONO(26), fill=CYAN)
+    d.text((46, 78), "5 MEASURED BENCH CONDITIONS", font=MONO(24), fill=CYAN)
 
     def plot(top, title, max_y, y_label):
         x0, x1 = 48, 852
         y0, y1 = top, top + 535
         d.rounded_rectangle((x0, y0, x1, y1), 18, fill="#0b1713", outline=GRID, width=2)
-        d.text((x0+25, y0+22), title, font=MONO(23), fill=INK)
+        d.text((x0+25, y0+22), title, font=MONO(21), fill=INK)
         pl, pt, pr, pb = x0+100, y0+105, x1-35, y1-95
         for tick in range(4):
             y = pb - (pb-pt)*tick/3
@@ -275,23 +277,24 @@ def make_measurements_mobile():
         d.text((x0+285,pb+24),"RELEASE HEIGHT · m",font=MONO(19),fill=MUTED)
         return pl,pt,pr,pb
 
-    pl,pt,pr,pb = plot(140,"STILL AIR · RADIAL REACH",1.5,"RADIUS · m")
-    still=[(1.5,.60),(1.8,1.00),(2.0,1.25),(2.2,1.35)]
+    pl,pt,pr,pb = plot(140,"STILL AIR · RADIAL REACH (2 MEASURED)",1.5,"RADIUS · m")
+    still=[(1.5,.60),(1.8,1.00)]
     points=[]
     for h,r in still:
         x=pl+(h-1.4)/(2.3-1.4)*(pr-pl)
         y=pb-r/1.5*(pb-pt)
         points.append((x,y))
         d.ellipse((x-11,y-11,x+11,y+11),fill=CYAN,outline=INK,width=2)
-        d.text((x-34,y-42),f"{r:.2f}",font=MONO(20),fill=CYAN)
+        d.text((x-34,y-42),f"{r:.2f} m",font=MONO(20),fill=CYAN)
     d.line(points,fill=CYAN,width=5)
     for h in (1.5,1.8,2.0,2.2):
         x=pl+(h-1.4)/(2.3-1.4)*(pr-pl)
         d.text((x-24,pb+5),f"{h:.1f}",font=MONO(19),fill=MUTED)
+    d.text((pl+18, pt+12), "2.0 m & 2.2 m planned for n>=3 matrix", font=MONO(16), fill=MUTED)
 
-    pl,pt,pr,pb = plot(700,"CROSSWIND · FLIGHT DISTANCE",7.0,"DISTANCE · m")
-    wind=[(1.5,2.25,3.7),(1.8,4.20,2.8),(2.0,6.20,3.6),(2.2,6.00,2.8)]
-    label_offsets=[(18,-50),(-105,22),(18,-52),(-150,20)]
+    pl,pt,pr,pb = plot(700,"CROSSWIND · LONG AXIS (3 MEASURED)",7.0,"DISTANCE · m")
+    wind=[(1.5,2.25,3.7),(1.8,4.20,2.8),(2.2,6.00,2.8)]
+    label_offsets=[(18,-50),(-140,-54),(-175,18)]
     for (h,distance,speed),(dx,dy) in zip(wind,label_offsets):
         x=pl+(h-1.4)/(2.3-1.4)*(pr-pl)
         y=pb-distance/7.0*(pb-pt)
@@ -301,11 +304,15 @@ def make_measurements_mobile():
     for h in (1.5,1.8,2.0,2.2):
         x=pl+(h-1.4)/(2.3-1.4)*(pr-pl)
         d.text((x-24,pb+5),f"{h:.1f}",font=MONO(19),fill=MUTED)
+    d.text((pl+18, pt+12), "2.0 m crosswind planned for n>=3 matrix", font=MONO(16), fill=MUTED)
     save(image,"measured-landing-distance-mobile.png")
 
 
 def make_bench_photo():
     source = Path(r"C:\Users\sejta\Downloads\97e813e8-67ac-44da-bf51-4f337e30004e.jpg")
+    if not source.exists():
+        print("Skipping bench photo regeneration (source not in Downloads; existing webp kept).")
+        return
     image = Image.open(source).convert("RGB")
     # Keep the fan, paper path, imaging laptop and nozzle equipment in one frame.
     crop = image.crop((0, 170, image.width, 1130))

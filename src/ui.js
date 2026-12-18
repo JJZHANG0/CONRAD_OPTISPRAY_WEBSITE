@@ -72,15 +72,15 @@ export function createInterface(callbacks) {
     const recommendationButton = document.getElementById('use-recommended-route');
     if (recommendation) {
       const route = ROUTE_LABELS[recommendation.path];
-      recommendationLabel.textContent = `${route} ROUTE`;
+      recommendationLabel.textContent = `${route} PATH`;
       const placement = recommendation.offset > 0.05
-        ? `Move ${recommendation.offset.toFixed(1)} m into the wind.`
+        ? `Shift ${recommendation.offset.toFixed(1)} m upwind (teaching preview).`
         : 'Keep the route centered.';
-      recommendationDetail.textContent = `${placement} Balances in-field retention and coverage evenness for these conditions.`;
+      recommendationDetail.textContent = `${placement} Illustrative centerline-release trade-off without field-boundary constraints—not an executable flight plan.`;
       recommendationButton.hidden = state.path === recommendation.path;
     } else {
       recommendationLabel.textContent = 'CALCULATING';
-      recommendationDetail.textContent = 'Evaluating route placement for the current conditions.';
+      recommendationDetail.textContent = 'Evaluating illustrative upwind shift for the current conditions.';
       recommendationButton.hidden = true;
     }
 
