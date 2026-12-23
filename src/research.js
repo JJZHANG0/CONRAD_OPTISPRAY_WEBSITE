@@ -45,7 +45,7 @@ export const RESEARCH = {
  <p class="research-summary">Each release point becomes a trajectory; each trajectory becomes a landing location; the mass that reaches the field becomes a spatial deposition pattern.</p>
  <div class="research-references"><span>RELATED STUDIES</span><a href="https://doi.org/10.1590/1809-4430-Eng.Agric.v43n6e20230041/2023" target="_blank" rel="noopener">Rotor airflow and droplet transport · 2023 ↗</a><a href="https://doi.org/10.1063/5.0051078" target="_blank" rel="noopener">Evaporation of dilute droplets · 2021 ↗</a><a href="https://www.mdpi.com/1424-8220/20/19/5473" target="_blank" rel="noopener">Wind-aware spray-route adjustment · 2020 ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8958784/" target="_blank" rel="noopener">Coverage path planning for spraying drones · 2022 ↗</a></div>`,
  team: `<header class="team-intro">
-   <h2>The team behind <strong>AeroGuard</strong></h2>
+   <h2>The team behind <strong>OptiSpray</strong></h2>
    <p class="research-lead">Wind can carry spray beyond the target area, wasting product and exposing nearby areas. We combine spray physics, hardware, software, and customer research to help drone operators plan where spray lands.</p>
  </header>
  <div class="team-list">
