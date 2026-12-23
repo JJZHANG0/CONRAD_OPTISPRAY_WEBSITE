@@ -1,3 +1,36 @@
+const teamMembers = [
+  {
+    name: 'Aohang Xu',
+    role: 'Team Lead & AI Reporting',
+    description: 'Coordinates the team, leads project planning, and develops the AI reporting feature.',
+    photo: '徐奥航.jpg',
+  },
+  {
+    name: 'Shenghan Guo',
+    role: 'Market Validation & Pitching',
+    description: 'Led market validation, developed the Lean Canvas, and planned the pitch.',
+    photo: '田瞳郭圣菡.jpg',
+  },
+  {
+    name: 'Yuhang Yao',
+    role: 'Interactive Web Platform',
+    description: 'Built the interactive platform to make spray data easier for drone operators to use.',
+    photo: '田瞳姚宇航.jpg',
+  },
+  {
+    name: 'Xiyan Wang',
+    role: 'Hardware Integration',
+    description: 'Led hardware integration, assembled sensors, and debugged the pneumatic prototype.',
+    photo: '田瞳王希言.jpg',
+  },
+  {
+    name: 'Zichen Feng',
+    role: 'Simulation Software',
+    description: 'Developed the simulation software for droplet motion and grid-based deposition analysis.',
+    photo: '田瞳冯子晨.jpg',
+  },
+];
+
 export const RESEARCH = {
  research: `<p class="eyebrow">RESEARCH / SPRAY PHYSICS</p><h2>From release<br><strong>to deposition.</strong></h2><p class="research-lead">A droplet’s landing point emerges from its size, the surrounding airflow and the time it spends aloft. Tracking these processes links each release point to a landing pattern.</p>
  <div class="research-mechanisms">
@@ -11,7 +44,22 @@ export const RESEARCH = {
  <div class="research-experiment"><figure><img src="./research/bench-measurement.webp" width="1280" height="960" alt="Bench setup with a fan creating crosswind, spray equipment and a laptop displaying captured landing marks."><figcaption>Bench airflow setup and paper-trace imaging station.</figcaption></figure><figure><picture><source media="(max-width: 760px)" srcset="./research/measured-landing-distance-mobile.png"><img src="./research/measured-landing-distance.png" width="1500" height="690" alt="Five measured KZ80-06 nozzle bench conditions: in still air, radial reach is 0.60 m at 1.5 m height and 1.00 m at 1.8 m height. In crosswind, recorded footprint long-axis distances are 2.25 m at 1.5 m and 3.7 m/s, 4.20 m at 1.8 m and 2.8 m/s, and 6.00 m at 2.2 m and 2.8 m/s. Three additional height-by-wind matrix points at 2.0 m and 2.2 m are planned for n>=3 repeatability testing."></picture><figcaption>Five measured KZ80-06 bench conditions (2 still-air radii, 3 crosswind long axes); 3 additional matrix points are scheduled for n ≥ 3 repeatability tests.</figcaption></figure></div>
  <p class="research-summary">Each release point becomes a trajectory; each trajectory becomes a landing location; the mass that reaches the field becomes a spatial deposition pattern.</p>
  <div class="research-references"><span>RELATED STUDIES</span><a href="https://doi.org/10.1590/1809-4430-Eng.Agric.v43n6e20230041/2023" target="_blank" rel="noopener">Rotor airflow and droplet transport · 2023 ↗</a><a href="https://doi.org/10.1063/5.0051078" target="_blank" rel="noopener">Evaporation of dilute droplets · 2021 ↗</a><a href="https://www.mdpi.com/1424-8220/20/19/5473" target="_blank" rel="noopener">Wind-aware spray-route adjustment · 2020 ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8958784/" target="_blank" rel="noopener">Coverage path planning for spraying drones · 2022 ↗</a></div>`,
- team: `<p class="eyebrow">AEROGUARD / TEAM 田瞳</p><h2>Five disciplines.<br><strong>One field of view.</strong></h2><p class="research-lead">Modelling, hardware and an operator’s perspective. Connected through testing.</p><div class="team-list">${[['Aohang Xu','Technical implementation','Module structure, prototype manufacturing and installation testing.'],['Zichen Feng','Physics & simulation','Droplet trajectories and deposition calculations.'],['Xiyan Wang','Sensing & hardware','Sensor integration, hardware debugging and pneumatic prototype.'],['Yuhang Yao','Product interfaces','An interactive console that turns simulation outputs into usable information.'],['Shenghan Guo','Customer & commercial research','Customer discovery, business planning and pitch development.']].map(([n,r,d],i)=>`<article><span>0${i+1}</span><div><h3>${n}</h3><b>${r}</b><p>${d}</p></div></article>`).join('')}</div>`,
+ team: `<header class="team-intro">
+   <h2>The team behind <strong>AeroGuard</strong></h2>
+   <p class="research-lead">Wind can carry spray beyond the target area, wasting product and exposing nearby areas. We combine spray physics, hardware, software, and customer research to help drone operators plan where spray lands.</p>
+ </header>
+ <div class="team-list">
+   ${teamMembers.map(({ name, role, description, photo }) => `
+     <article>
+       <div class="team-portrait">
+         <img src="./photo/${encodeURIComponent(photo)}" alt="" width="960" height="1280" decoding="async">
+       </div>
+       <h3>${name}</h3>
+       <p class="team-role">${role}</p>
+       <p class="team-description">${description}</p>
+     </article>
+   `).join('')}
+ </div>`,
  partner: `<p class="eyebrow">PARTNERSHIPS / FIELD COLLABORATION</p><div class="partner-hero"><div><h2>Bring the field<br><strong>into focus.</strong></h2><p class="research-lead">Connect spray teams, growers and technical partners through weather-aware routes, field coverage and clear spray records.</p><div class="partner-actions"><a class="inline-link" href="./field-route.html">Explore the route case ↗</a><button class="inline-link" type="button" data-scroll-partner>Build a partnership brief ↓</button></div></div><figure class="partner-visual"><img src="./skagit/spray-closeup.png" width="760" height="515" alt="Spray aircraft crossing crop rows as droplets settle above the field."><figcaption>Field conditions, spray paths and landing patterns.</figcaption></figure></div>
  <section class="partner-section"><h3>Areas of collaboration</h3><div class="partner-areas"><article><span>FIELD OPERATIONS</span><p>Weather-aware routes and clear spray records.</p></article><article><span>GROWERS & CO-OPS</span><p>Field boundaries, coverage goals and sensitive edges.</p></article><article><span>RESEARCH & INTEGRATION</span><p>Airflow, droplet behaviour and equipment data.</p></article></div></section>
  <section class="partner-pricing"><h3>Pricing</h3><div class="partner-price-list"><article><span>HARDWARE</span><b>RMB 1,980</b><p>Per device</p></article><article><span>SOFTWARE</span><b>RMB 299</b><p>Per device / year</p></article></div></section>
