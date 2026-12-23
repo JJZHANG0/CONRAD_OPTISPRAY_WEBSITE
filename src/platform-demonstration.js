@@ -16,47 +16,47 @@ export const workflow = [
   {
     card: 'before', seconds: 2.5, label: 'Plan A selected',
     note: 'The farmland replay follows Plan A, the north–south route.',
-    image: capture('route-choice.jpg', 367, 209, 'AeroGuard north–south Plan A and east–west Plan B cards', [2.7, 4, 94, 40]),
+    image: capture('route-choice.jpg', 367, 209, 'OptiSpray north–south Plan A and east–west Plan B cards', [2.7, 4, 94, 40]),
   },
   {
     card: 'during', seconds: 2.5, label: 'Watch the flight',
     note: 'Follow the aircraft and the active spray or transfer segment on the map.',
-    image: capture('monitor-progress.jpg', 1023, 198, 'AeroGuard playback controls, route progress and map legend', [1, 1, 24, 47]),
+    image: capture('monitor-progress.jpg', 1023, 198, 'OptiSpray playback controls, route progress and map legend', [1, 1, 24, 47]),
   },
   {
     card: 'during', seconds: 2, label: 'Read the spray status',
     note: 'The status row shows when spray is on during the replay and off during a transfer.',
-    image: capture('monitor-spray.jpg', 720, 47, 'AeroGuard operation replay spray status', [51, 5, 13, 90]),
+    image: capture('monitor-spray.jpg', 720, 47, 'OptiSpray operation replay spray status', [51, 5, 13, 90]),
   },
   {
     card: 'during', seconds: 2.7, label: 'Check the drift',
     note: 'The deposition and tracer layers show where spray settles and reaches the downwind edge.',
-    image: capture('monitor-drift.jpg', 706, 509, 'AeroGuard drift layer and downwind field boundary', [74, 19, 16, 77]),
+    image: capture('monitor-drift.jpg', 706, 509, 'OptiSpray drift layer and downwind field boundary', [74, 19, 16, 77]),
   },
   {
     card: 'after', seconds: 2.7, label: 'Review the report',
     note: 'Check in-field tracer, off-field tracer and drift distance together.',
-    image: capture('report-summary.jpg', 742, 412, 'AeroGuard farmland operation report and drift metrics', [26, 72, 71, 26]),
+    image: capture('report-summary.jpg', 795, 409, 'OptiSpray farmland operation report and drift metrics', [27, 71, 72, 25]),
   },
   {
     card: 'after', seconds: 2, label: 'Check the safety limits',
     note: 'Compare the tracer results with the configured in-field and off-field limits.',
-    image: capture('report-thresholds.jpg', 475, 56, 'AeroGuard minimum in-field and maximum off-field thresholds', [.5, 4, 93, 90]),
+    image: capture('report-thresholds.jpg', 475, 56, 'OptiSpray minimum in-field and maximum off-field thresholds', [.5, 4, 93, 90]),
   },
   {
     card: 'after', seconds: 2, label: 'Export the report',
-    note: 'AeroGuard can print the reviewed report or save it as a PDF.',
-    image: capture('report-export.jpg', 205, 45, 'AeroGuard Print / Save PDF button', [43, 10, 54, 78]),
+    note: 'OptiSpray can print the reviewed report or save it as a PDF.',
+    image: capture('report-export.jpg', 205, 45, 'OptiSpray Print / Save PDF button', [43, 10, 54, 78]),
   },
   {
     card: 'after', seconds: 2.7, label: 'Find the saved record',
     note: 'Open the farmland operation report again from the history list.',
-    image: capture('report-history.jpg', 742, 362, 'AeroGuard history with the saved farmland operation', [1, 59, 97, 40]),
+    image: capture('report-history.jpg', 742, 362, 'OptiSpray history with the saved farmland operation', [1, 59, 97, 40]),
   },
 ];
 
 const cards = [
-  ['field', 'Field tablet', 'At the field edge', 'See what the AeroGuard operator follows across one farmland operation.'],
+  ['field', 'Field tablet', 'At the field edge', 'See what an OptiSpray operator follows across one farmland operation.'],
   ['before', 'Before operation', 'Choose the route'],
   ['during', 'During operation', 'Follow the flight'],
   ['after', 'After operation', 'Review the results'],
@@ -111,7 +111,7 @@ export function createPlatformDemo(stage, reducedMotion, navigate, openDashboard
     const dashboard = document.createElement('button');
     dashboard.type = 'button';
     dashboard.className = 'workspace-button workflow-dashboard';
-    dashboard.textContent = 'Open AeroGuard';
+    dashboard.textContent = 'Open OptiSpray workspace';
     dashboard.addEventListener('click', () => openDashboard({ during: 'mid', after: 'post' }[stage.dataset.phase] ?? 'pre'));
     controls.append(dashboard);
     stage.append(controls);

@@ -2,7 +2,7 @@ export const chapters = {
   overview: {
     title: 'Smarter spraying. Clearer decisions.',
     description: 'AI-assisted spray planning, drift prediction and operation intelligence for agricultural drones.',
-    animation: ['Know what to check before you spray', 'OptiSpray combines modular environmental sensors with AeroGuard. Ask the AI Decision Assistant about a route, a drift hotspot or a report and see what supports its recommendation.'],
+    animation: ['Know what to check before you spray', 'OptiSpray combines modular environmental sensors with an operations workspace. Ask the AI Decision Assistant about a route, a drift hotspot or a report and see what supports its recommendation.'],
     links: [['Explore the farmland case', 'guided'], ['Meet the AI Decision Assistant', 'assistant']],
   },
   advantages: {
@@ -86,13 +86,13 @@ export const chapters = {
   },
   workflow: {
     title: 'From planning to report',
-    description: 'Follow an AeroGuard operation before, during and after spraying.',
+    description: 'Follow an OptiSpray operation before, during and after spraying.',
     view: 'workflow',
   },
   before: { title: 'Before operation', description: 'Check the wind and decide which route to review.', view: 'workflow' },
   during: { title: 'During operation', description: 'Follow the aircraft, spray state and downwind edge.', view: 'workflow' },
   after: { title: 'After operation', description: 'Review the deposition estimate, flight efficiency and economic scenarios, then save the report.', view: 'workflow' },
-  dashboard: { title: 'AeroGuard workspace', description: '', view: 'dashboard' },
+  dashboard: { title: 'OptiSpray workspace', description: '', view: 'dashboard' },
   comparison: {
     title: 'Product comparison',
     description: 'Compare how each product fits into a spraying operation.',
@@ -103,18 +103,18 @@ export const chapters = {
     description: 'OptiSpray is designed to add environmental sensing and spray monitoring to an existing agricultural drone.',
     items: [
       ['Hardware attachment', 'Explore the pump, controller and bench-tested communication safeguard.', 'control'],
-      ['AeroGuard software', 'Follow the sensor inputs, spray model and risk layers.', 'drift'],
+      ['OptiSpray software', 'Follow the sensor inputs, spray model and risk layers.', 'drift'],
       ['Operator services', 'Use the same case to guide planning and review.', 'guided'],
     ],
   },
   accessibility: {
     title: 'Accessibility',
-    description: 'Start with a guided checklist and open the full AeroGuard workspace when you need more detail.',
+    description: 'Start with a guided checklist and open the full OptiSpray workspace when you need more detail.',
     view: 'intelligence',
   },
   pricing: {
     title: 'Pricing & services',
-    description: 'Planned pricing combines a one-time hardware purchase with annual AeroGuard software.',
+    description: 'Planned pricing combines a one-time hardware purchase with an annual OptiSpray software subscription.',
     items: [
       ['RMB 1,980', 'Hardware per device'],
       ['RMB 299', 'Software per device per year'],

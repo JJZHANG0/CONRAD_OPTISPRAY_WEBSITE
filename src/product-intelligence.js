@@ -25,11 +25,11 @@ const guideSteps = [
   ['Compare routes', 'route', 'Compare planned coverage, transfer distance and time.'],
   ['Confirm plan', 'route', 'Choose a candidate and confirm it before starting the replay.'],
   ['Monitor operation', 'feedback', 'Follow the aircraft marker and spray state through the replay.'],
-  ['Review report', 'tracer', 'Review the result in AeroGuard and save the operation report.'],
+  ['Review report', 'tracer', 'Review the result in OptiSpray and save the operation report.'],
 ];
 
 const comparisons = [
-  ['OptiSpray + AeroGuard', 'Modular attachment and decision software', 'Environmental inputs, spray physics, route evidence and post-operation review.', 'Explore modular integration', 'modular'],
+  ['OptiSpray system', 'Modular attachment and decision software', 'Environmental inputs, spray physics, route evidence and post-operation review.', 'Explore modular integration', 'modular'],
   ['DJI AGRAS T50', 'Integrated agricultural aircraft', 'Surveying and route planning, manual and automatic spraying, and an in-operation task summary.', 'DJI product information', 'https://ag.dji.com/t50', 'DJI task summary', 'https://ag.dji.com/newsroom/agras-t50-t25-august-2024-firmware-update'],
   ['XAG P100 Pro', 'Integrated agricultural aircraft', 'Automatic 3D route planning, pilot-view livestream and operation reports.', 'XAG product information', 'https://www.xa.com/en/p100pro'],
 ];
@@ -342,7 +342,7 @@ export function createIntelligence(workspace, { data, aerial, landings, weather,
         render('.workspace-field select');
       }),
       make('h2', '', title), evidence[activeEvidence](), make('p', 'workspace-annotation', next),
-      action('Open AI Decision Assistant in AeroGuard', () => openDashboard('mid', 'aiTitle')));
+      action('Open AI Decision Assistant in OptiSpray', () => openDashboard('mid', 'aiTitle')));
     if (['edge', 'wet', 'tracer'].includes(activeEvidence)) sidebar.append(make('p', 'workspace-note', modelDescription));
   }
 
